@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>HQtrônica</title>
+<style>
+@font-face {
+  font-family: 'TypoRound';
+  src: url('Typo_Round_Bold_Demo.otf') format('opentype');
+}
+
+html, body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-image: url('fundo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+h1 {
+  font-family: 'TypoRound', sans-serif;
+  text-align: center;
+  margin-top: 20px;
+  color: white;
+}
+
+.caixa {
+width: 600px;
+margin: 30px auto;
+padding: 20px;
+background-color: rgba(255, 255, 255, 0.85);
+border: 2px solid white;
+border-radius: 10px;
+}
+
+.quadro {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 3px solid white;
+  box-sizing: border-box;
+}
+</style>
+</head>
+<body>
+
+<audio id="musicaFundo" src="musica.mp3" autoplay loop></audio>
+
+<h1>Atualização De Sistema</h1>
+
+<div id="telaInicio" class="caixa" style="text-align: center; margin-top: 80px;">
+<p>Bem-vindo à HQTrônica</p>
+  
+<button onclick="mudarTela('pagina1')" style="padding: 8px 16px; font-size: 16px; margin: 5px; cursor: pointer;">Ler HQ</button>
+<button onclick="mudarTela('telaRelatorios')" style="padding: 8px 16px; font-size: 16px; margin: 5px; cursor: pointer;">Relatórios</button>
+</div>
+
+<div id="telaRelatorios" class="caixa" style="display: none;">
+<button onclick="mudarTela('telaInicio')">Voltar</button>
+
+<h2>RELATORIO DE ARTES</h2>
+<p>O estilo de arte escolhido para realizar a HQTrônica é o Frutiger Aero, que surgiu como principal estética visual da tecnologia entre 2004 e 2013, servindo como ponte otimista entre a transição analógica para a consolidação da era digital. Foi batizado apartir da fonte Frutiger com a interface digital Windows Aero. Esse movimento nasceu como o objetivo de tornar os computadores e dispositivos intuitivos e mais "humanos" alem de mais amigaveis, através de texturas brilhantes, transparências de vidro, gotas d'agua(que evitamos por no projeto), ceus azuis e campos verdes brilhantes, frequentemente ligado á uma utopia tecno-ambientalista(Promessa de um futuro que a natureza e tecnologia coexistiriam em perfeita harmonia)</p>
+<p>As imagens são renders diretas do aplicativo de moedalgem 3d e renderização de imagens Blender, onde foram geradas 100% do meu computador. Os personagens foram modelados a mão usando os conteúdos aprendidos na oficina de Blender que tive junto de tutoriais na internet, como um tutorial de como atingir uma estética de personagem Frutiger Aero. Apesar de frequentemente no estilo ter uma estética mais brilhante com bastante presença de água com bastante reflexão, fui forçado a me limitar á ausência da mesma, isso não se da por não querer(muito pelo contrario eu queria muito) mas pela limitação do computador usado e pela falta de conhecimento na complexidade de gerar água junto de suas físicas.</p>
+<p>O estilo frutiger aero foi escolhido por ser animado e amigável, gerando um contraste entre a temática mais séria que acabou se tratando, que seria retratando o Traficante/Criminoso, não no quesito de querer mostrar que não é tudo o que veem, mas sim o que não veem, que é justamente a parte em que chefes de crime organizam diversas operações(como execução de pessoas, mas não limitado ao mesmo), e mesmo assim, alguns(não todos) conseguirem viver em uma vida tranquila e brilhante, onde a policia nunca encontra, ou que é paga para não encontra-lo.</p>
+
+<h2>RELATORIO DE CODIGO</h2>
+<p>O site da HQTrônica foi montado em HTML e CSS, focado em ser direto e organizar os quadrinhos de um jeito fácil de ler no navegador. Na parte visual com CSS, coloquei um fundo fixo e mudei a fonte do título pra combinar mais com a estética Frutiger Aero do projeto, além de esconder a barra de rolagem lateral pra página ficar mais limpa e parecida com uma tela de leitura mesmo, sem aquele monte de coisa poluindo.</p>
+<p>As páginas foram divididas em blocos com as imagens dos renders empilhadas e alguns quadros menores lado a lado usando flexbox, pra dar o ritmo da história. Como eu não domino muito a parte de programação mais avançada, as partes difíceis do código. como o uso de function pra fazer a troca entre a página 1 e a página 2 clicando no quadro ou apertando as setas do teclado, além de fazer a tela voltar pro topo sozinha foram feitas junto com ajude e supervisão de uma amiga do Felipe que entende mais dessa parte, já que eu sozinho não ia conseguir fazer essa lógica funcionar direito.</p>
+</div>
+
+<div id="pagina1" style="width: 600px; margin: 0 auto; padding-bottom: 40px; display: none;">
+<button onclick="mudarTela('telaInicio')" style="margin-bottom: 10px;">Voltar</button>
+
+<img src="pag1/1.png" class="quadro">
+<img src="pag1/2.png" class="quadro" style="margin-top: 10px;">
+<img src="pag1/3.png" class="quadro" style="margin-top: 10px;">
+
+<div style="display: flex; gap: 10px; margin-top: 10px;">
+  <div style="flex: 1;">
+<img src="pag1/4.png" class="quadro">
+  </div>
+
+<div onclick="mudarTela('pagina2')" style="flex: 1; cursor: pointer;">
+<img src="pag1/5.png" class="quadro">
+</div>
+</div>
+
+</div>
+
+<div id="pagina2" style="width: 600px; margin: 0 auto; padding-bottom: 40px; display: none;">
+<button onclick="mudarTela('telaInicio')" style="margin-bottom: 10px;">Voltar</button>
+
+<img src="pag2/1.png" class="quadro">
+<img src="pag2/2.png" class="quadro" style="margin-top: 10px;">
+<img src="pag2/3.png" class="quadro" style="margin-top: 10px;">
+<img src="pag2/4.png" class="quadro" style="margin-top: 10px;">
+</div>
+
+<script>
+var atual = 'telaInicio';
+var musica = document.getElementById('musicaFundo');
+
+document.addEventListener('click', function() {
+  if (musica.paused) {
+    musica.play();
+  }
+});
+
+function mudarTela(tela) {
+  atual = tela;
+
+  document.getElementById('telaInicio').style.display = 'none';
+  document.getElementById('telaRelatorios').style.display = 'none';
+  document.getElementById('pagina1').style.display = 'none';
+  document.getElementById('pagina2').style.display = 'none';
+
+  document.getElementById(tela).style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key == 'ArrowRight' && atual == 'pagina1') {
+    mudarTela('pagina2');
+  }
+  if (e.key == 'ArrowLeft' && atual == 'pagina2') {
+    mudarTela('pagina1');
+  }
+});
+</script>
+
+</body>
+</html>
